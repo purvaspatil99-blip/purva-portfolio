@@ -132,3 +132,103 @@ summary span { margin-left: .5rem; color: var(--muted); font-size: .85rem; font-
 @media (prefers-reduced-motion: reduce) {
   .orbit, .lab-object { transition: none; }
 }
+
+/* Opening sequence and section illustrations */
+:root { --motion-ease: cubic-bezier(.2, .72, .25, 1); }
+.lab-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.lab-sweep {
+  position: absolute;
+  inset: 13% 4%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 44%, #b1ffe516 49%, #b1ffe5a3 50%, transparent 52%);
+}
+.replay {
+  margin-top: .75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d5f9ee;
+  font: inherit;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.replay:focus-visible { outline-color: #caf2e4; }
+.section-art {
+  position: relative;
+  width: min(11.5rem, 100%);
+  height: 6rem;
+  margin-top: .9rem;
+  perspective: 440px;
+}
+.section-art i { position: absolute; display: block; }
+.timeline-art {
+  background: linear-gradient(128deg, transparent 48%, #639a8f 49% 51%, transparent 52%) center / 80% 65% no-repeat;
+}
+.timeline-art i {
+  left: 17%; top: 63%; width: .85rem; aspect-ratio: 1;
+  border: 2px solid #f7faf5; border-radius: 50%; background: #357f72;
+  box-shadow: 0 0 0 2px #357f72;
+}
+.timeline-art i:nth-child(2) { left: 45%; top: 42%; }
+.timeline-art i:nth-child(3) { left: 73%; top: 20%; }
+.capstone-art i, .credential-art i {
+  width: 48%; height: 62%; left: 14%; top: 19%;
+  border: 1px solid #719f92; border-radius: .4rem;
+  box-shadow: .2rem .35rem 0 #23565b24;
+  background: repeating-linear-gradient(#e0eee6 0 8px, #93b7a9 8px 9px) center / 68% 68% no-repeat, #e0eee6;
+  transform: rotateX(24deg) rotateY(-22deg) rotateZ(-12deg);
+}
+.capstone-art i:nth-child(2), .credential-art i:nth-child(2) { left: 27%; top: 15%; }
+.capstone-art i:nth-child(3), .credential-art i:nth-child(3) { left: 40%; top: 11%; }
+.credential-art i { border-radius: 50%; width: 36%; height: auto; aspect-ratio: 1; background: radial-gradient(circle, #dcece4 48%, #71aa98 50% 55%, #bad9c9 57%); }
+.lab[data-active="testing"] .vial {
+  transform: translate(-51%, -43%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotateZ(-7deg) translateZ(115px);
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div:first-child > * { animation: arrive .85s var(--motion-ease) both; }
+  .intro > div:first-child > h1 { animation-delay: .1s; }
+  .intro > div:first-child > .lede { animation-delay: .23s; }
+  .intro > div:first-child > p:not([class]), .intro .arrow { animation-delay: .36s; }
+  .lab-stage { animation: lab-arrive 3.8s var(--motion-ease) both; }
+  .lab-sweep { animation: lab-scan 2.4s .32s ease-in-out both; }
+  .lab-object { transition: transform .76s var(--motion-ease), opacity .6s ease; }
+  .section.entered > div:first-child { animation: arrive .75s var(--motion-ease) both; }
+  .section.entered > div:nth-child(2) { animation: arrive .85s .11s var(--motion-ease) both; }
+  .section.entered .section-art i { animation: illustrate .85s .12s var(--motion-ease) both; }
+  .section.entered .section-art i:nth-child(2) { animation-delay: .25s; }
+  .section.entered .section-art i:nth-child(3) { animation-delay: .38s; }
+  details[open] > :not(summary) { animation: arrive .4s var(--motion-ease) both; }
+}
+@keyframes arrive {
+  from { opacity: .2; translate: 0 1.45rem; }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes lab-arrive {
+  0% { transform: rotateX(27deg) rotateY(-42deg) scale(.68); opacity: .35; }
+  38% { transform: rotateX(-11deg) rotateY(24deg) scale(1.08); opacity: 1; }
+  68% { transform: rotateX(7deg) rotateY(-12deg) scale(.97); }
+  100% { transform: none; }
+}
+@keyframes lab-scan {
+  0% { opacity: 0; translate: 0 -28%; }
+  18%, 78% { opacity: 1; }
+  100% { opacity: 0; translate: 0 28%; }
+}
+@keyframes illustrate {
+  from { opacity: .1; translate: -1.9rem .8rem; scale: .65; }
+  to { opacity: 1; translate: 0; scale: 1; }
+}
+@media (max-width: 700px) {
+  .section-art { height: 4rem; width: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay { display: none; }
+}

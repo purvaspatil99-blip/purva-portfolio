@@ -37,6 +37,32 @@ for (const button of buttons) {
 }
 controls.hidden = false;
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const replay = lab.querySelector('.replay');
+const stage = lab.querySelector('.lab-stage');
+replay.hidden = reducedMotion.matches;
+reducedMotion.addEventListener('change', () => {
+  replay.hidden = reducedMotion.matches;
+});
+replay.addEventListener('click', () => {
+  for (const animation of stage.getAnimations({ subtree: true })) {
+    if (animation.animationName === 'lab-arrive' || animation.animationName === 'lab-scan') {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  }
+});
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('entered');
+    sectionObserver.unobserve(entry.target);
+  }
+}, { threshold: 0.12 });
+
+for (const section of document.querySelectorAll('.section')) sectionObserver.observe(section);
+
 const progress = document.createElement('div');
 progress.className = 'reading-progress';
 progress.setAttribute('aria-hidden', 'true');
